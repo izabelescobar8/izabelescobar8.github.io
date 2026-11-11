@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headline Crossword | Daily Nebraskan</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cw-app">
+  <header class="cw-masthead"><span>The Daily Nebraskan</span></header>
+  <div class="cw-body">
+    <p class="cw-kicker">Games</p>
+    <h1>The Headline Crossword</h1>
+    <p class="cw-sub">Every answer comes from a Daily Nebraskan story published the week of Nov. 9, 2026. Stuck? Each clue links to its story once you solve it.</p>
+
+    <div class="cw-toolbar">
+      <span class="cw-timer" id="cw-timer" aria-label="Time elapsed">0:00</span>
+      <div class="cw-buttons">
+        <button type="button" id="cw-check">Check</button>
+        <button type="button" id="cw-reveal-word">Reveal word</button>
+        <button type="button" id="cw-reveal-all">Reveal puzzle</button>
+        <button type="button" id="cw-clear">Clear</button>
+      </div>
+    </div>
+
+    <div class="cw-active" id="cw-active" aria-live="polite"></div>
+
+    <div class="cw-layout">
+      <div class="cw-grid-wrap"><div class="cw-grid" id="cw-grid" role="grid" aria-label="Crossword grid"></div></div>
+      <div class="cw-clues">
+        <section><h2>Across</h2><ol id="cw-across"></ol></section>
+        <section><h2>Down</h2><ol id="cw-down"></ol></section>
+      </div>
+    </div>
+
+    <section class="cw-done" id="cw-done" hidden aria-live="polite">
+      <h2>Solved!</h2>
+      <p id="cw-done-msg"></p>
+      <h3>Read this week’s stories</h3>
+      <ul id="cw-stories"></ul>
+    </section>
+
+    <p class="cw-note">Clues are based on headlines from <a href="https://www.dailynebraskan.com/">dailynebraskan.com</a>. Use arrow keys to move, Space or click a selected square to switch direction, and Tab to jump to the next clue.</p>
+  </div>
+</div>
+<script src="puzzle.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
