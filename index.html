@@ -1,1 +1,353 @@
-hello. 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Izabell Escobar | Journalist</title>
+  <meta name="description" content="Portfolio of Izabell Escobar, journalism and political science student at the University of Nebraska–Lincoln.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4ede2;
+      --bg-alt: #ebe1d1;
+      --card: #faf6ef;
+      --ink: #3b3128;
+      --muted: #7a6c5d;
+      --accent: #a47e5b;
+      --accent-dark: #85623f;
+      --line: #d9ccb8;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.7; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    header { position: sticky; top: 0; z-index: 10; background: rgba(244, 237, 226, 0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; max-width: 1040px; margin: 0 auto; }
+    .logo { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+    .nav ul { list-style: none; display: flex; gap: 28px; }
+    .nav ul a { text-decoration: none; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+    .nav ul a:hover { color: var(--accent-dark); }
+
+    .hero { padding: 100px 0 70px; text-align: center; }
+    .eyebrow { font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 18px; }
+    .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(48px, 9vw, 96px); line-height: 1; letter-spacing: 0.02em; }
+    .hero .tag { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 3vw, 26px); color: var(--muted); margin-top: 18px; }
+    .rule { width: 70px; height: 1px; background: var(--accent); margin: 34px auto; }
+    .hero p.lede { max-width: 640px; margin: 0 auto; }
+    .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 38px; }
+    .btn { display: inline-block; padding: 13px 30px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--accent-dark); transition: background .2s, color .2s; }
+    .btn.solid { background: var(--accent-dark); color: var(--card); }
+    .btn.solid:hover { background: var(--ink); border-color: var(--ink); }
+    .btn.ghost:hover { background: var(--accent-dark); color: var(--card); }
+
+    /* Quick tiles */
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 90px; }
+    .tile { text-decoration: none; background: var(--card); border: 1px solid var(--line); padding: 30px 20px; text-align: center; transition: transform .2s, border-color .2s; }
+    .tile:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .tile .num { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 22px; }
+    .tile strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 26px; margin-top: 4px; }
+    .tile span { color: var(--muted); font-size: 15px; }
+
+    section { padding: 90px 0; }
+    section.alt { background: var(--bg-alt); }
+    .section-head { text-align: center; margin-bottom: 54px; }
+    .section-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 5vw, 50px); line-height: 1.1; }
+    .section-head p { color: var(--muted); margin-top: 10px; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
+    .headshot { position: relative; margin: 0 18px 18px 0; }
+    .headshot::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--accent); }
+    .headshot img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; }
+    .about-text p + p { margin-top: 18px; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 26px; }
+    .facts dt { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-dark); }
+    .facts dd { font-family: var(--serif); font-size: 21px; line-height: 1.3; margin-top: 4px; }
+
+    /* Featured story */
+    .feature { background: var(--card); border: 1px solid var(--line); display: grid; grid-template-columns: 1.15fr 1fr; }
+    .feature .photo { position: relative; min-height: 380px; background: linear-gradient(135deg, #d8c4a5, #9c8063); }
+    .feature .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .feature .body { padding: 44px 42px; display: flex; flex-direction: column; justify-content: center; }
+    .feature h3 { font-family: var(--serif); font-weight: 600; font-size: 36px; line-height: 1.1; margin: 10px 0 6px; }
+    .feature .dek { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--muted); line-height: 1.35; margin-bottom: 16px; }
+    .feature .meta { font-size: 14px; color: var(--muted); margin-top: 14px; }
+    .feature .btn { align-self: flex-start; margin-top: 24px; }
+    .caption { font-size: 13px; color: var(--muted); margin-top: 10px; font-style: italic; }
+    .project-note { max-width: 760px; margin: 40px auto 0; text-align: center; }
+    .project-note p + p { margin-top: 14px; }
+
+    .kicker { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-dark); }
+
+    /* Project cards */
+    .work-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .work { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .work .cover { background: linear-gradient(135deg, #d8c4a5, #b9976f); display: grid; place-items: center; color: var(--card); font-family: var(--serif); font-size: 28px; font-style: italic; padding: 24px; text-align: center; min-height: 160px; }
+    .work .body { padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1; }
+    .work h3 { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.15; margin: 8px 0 10px; }
+    .work .btn { align-self: flex-start; margin-top: auto; padding: 10px 22px; }
+    .work p { margin-bottom: 22px; }
+    .cover.c2 { background: linear-gradient(135deg, #cdb99b, #9c8063); }
+    .cover.c3 { background: linear-gradient(135deg, #e0cfb4, #c09d78); }
+    .cover.c4 { background: linear-gradient(135deg, #c7b292, #8f7356); }
+
+    .timeline { max-width: 760px; margin: 0 auto; }
+    .job { padding: 30px 0; border-bottom: 1px solid var(--line); }
+    .job:first-child { padding-top: 0; }
+    .job-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+    .job h3 { font-family: var(--serif); font-weight: 600; font-size: 27px; }
+    .job .when { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .job .org { color: var(--accent-dark); margin-bottom: 10px; }
+    .job ul { padding-left: 20px; }
+    .job li { margin-top: 4px; }
+    .resume-cta { text-align: center; margin-top: 46px; }
+
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .skill { background: var(--card); border: 1px solid var(--line); padding: 28px; }
+    .skill h3 { font-family: var(--serif); font-weight: 600; font-size: 23px; margin-bottom: 8px; }
+    .skill p { color: var(--muted); font-size: 16px; }
+    .involve { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-top: 60px; text-align: center; }
+    .involve div { padding: 26px 14px; border-top: 1px solid var(--accent); }
+    .involve strong { display: block; font-family: var(--serif); font-size: 24px; font-weight: 600; }
+    .involve span { color: var(--muted); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .contact { text-align: center; }
+    .contact p { max-width: 560px; margin: 0 auto; }
+    .contact .links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0; text-align: center; font-size: 13px; color: var(--muted); letter-spacing: 0.08em; }
+
+    @media (max-width: 860px) {
+      .feature { grid-template-columns: 1fr; }
+      .feature .photo { min-height: 240px; }
+      .feature .body { padding: 30px 24px; }
+      .feature h3 { font-size: 30px; }
+      .work-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav { flex-direction: column; gap: 10px; padding: 14px 16px; }
+      .nav ul { gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .nav ul a { font-size: 12px; }
+      html { scroll-padding-top: 110px; }
+      .wrap { padding: 0 16px; }
+      .hero { padding: 64px 0 50px; }
+      .tiles { grid-template-columns: 1fr; padding-bottom: 64px; }
+      section { padding: 64px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 34px; }
+      .headshot { max-width: 280px; margin: 0 auto 18px; width: calc(100% - 18px); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#top">Izabell Escobar</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reporting">Reporting</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <p class="eyebrow">Journalist · Storyteller · Pre-Law</p>
+    <h1>Izabell Escobar</h1>
+    <p class="tag">Journalism and Political Science Student, University of Nebraska–Lincoln</p>
+    <div class="rule"></div>
+    <p class="lede">I report on law, immigration and public policy, with a focus on the people whose lives are shaped by the legal system. Most recently, I spent a semester covering Nebraska's immigration courts.</p>
+    <div class="btns">
+      <a class="btn solid" href="#reporting">View my work</a>
+      <a class="btn ghost" href="about/Escobar_Resume.pdf" target="_blank" rel="noopener">View my resume</a>
+    </div>
+  </div>
+
+  <div class="wrap tiles">
+    <a class="tile" href="#reporting"><span class="num">i.</span><strong>Reporting</strong><span>Immigration courts in depth</span></a>
+    <a class="tile" href="#projects"><span class="num">ii.</span><strong>Projects</strong><span>Data tools & news games</span></a>
+    <a class="tile" href="#experience"><span class="num">iii.</span><strong>Resume</strong><span>Experience & skills</span></a>
+  </div>
+
+  <section id="about" class="alt">
+    <div class="wrap about-grid">
+      <figure class="headshot"><img src="images/headshot.jpg" alt="Portrait of Izabell Escobar"></figure>
+      <div class="about-text">
+        <div class="section-head" style="text-align:left; margin-bottom:24px;"><h2>Hello, I'm Izabell</h2></div>
+        <p>I'm a journalism and political science student at the University of Nebraska–Lincoln with a passion for storytelling, communication and connecting with people. I'm from Omaha, Nebraska.</p>
+        <p>Through my experience in journalism, marketing and public relations, I've developed strong skills in writing, research and working with diverse communities. I'm especially interested in law, human rights and public policy, and I hope to use my skills to share meaningful stories, bring attention to important issues and make a positive impact.</p>
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>Journalism & Advertising and PR</dd></div>
+          <div><dt>Minor</dt><dd>Political Science, Pre-Law</dd></div>
+          <div><dt>Graduating</dt><dd>May 2027</dd></div>
+          <div><dt>Languages</dt><dd>English & Spanish</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="reporting">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Check Out My Work</h2>
+        <p>In-depth reporting on immigration law in Nebraska.</p>
+      </div>
+
+      <article class="feature">
+        <div class="photo">
+          <img src="https://livesinthebalance.news/wp-content/uploads/2026/06/Escobar.image5_.jpg" alt="A mural of a mother and two children on the Center for Immigrant and Refugee Advancement building in Omaha" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="body">
+          <span class="kicker">Lives in the Balance · Depth Reporting</span>
+          <h3>A race against the clock</h3>
+          <p class="dek">Immigrant youth risk losing special protection status</p>
+          <p>Following one Omaha girl's immigration court case, I explain how dueling state and federal court steps, visa backlogs, a lack of legal help and shifting federal policy leave many immigrant youth at risk of losing Special Immigrant Juvenile Status.</p>
+          <p class="meta">Omaha, Nebraska · May 27, 2026 · Story and photos by Izabell Escobar</p>
+          <a class="btn solid" href="https://livesinthebalance.news/immigrant-youth-risk-losing-special-immigrant-juvenile-status/" target="_blank" rel="noopener">Read the story</a>
+        </div>
+      </article>
+
+      <div class="project-note">
+        <p>For my depth reporting class, I spent a semester reporting on immigration courts in Omaha: observing hearings, interviewing attorneys, advocates and legal professionals, and analyzing public data on legal access and case outcomes.</p>
+        <p>The story was published by <em>Lives in the Balance</em>, a multi-state immigration coverage project from Focal Point and the Carnegie-Knight Journalism Collaboration, with reporting from students in Arizona, California, Florida, Illinois, Nebraska and New York.</p>
+        <div class="btns">
+          <a class="btn ghost" href="https://livesinthebalance.news/author/izabell-escobar/" target="_blank" rel="noopener">See my author page</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>Interactive data tools and news games built for the Daily Nebraskan and my coursework.</p>
+      </div>
+      <div class="work-list">
+        <article class="work">
+          <div class="cover c2">Headline Crossword</div>
+          <div class="body">
+            <span class="kicker">Interactive · News Game</span>
+            <h3>Daily Nebraskan headline crossword</h3>
+            <p>A playable crossword built from Daily Nebraskan headlines, turning recent campus news into a way for readers to test what they know.</p>
+            <a class="btn ghost" href="cross%20word/">Play it</a>
+          </div>
+        </article>
+        <article class="work">
+          <div class="cover c3">UNL Major Search</div>
+          <div class="body">
+            <span class="kicker">Data · Search App</span>
+            <h3>Searching UNL majors and enrollment trends</h3>
+            <p>A search tool that lets students look up any UNL major and see how its enrollment has changed over time.</p>
+            <a class="btn ghost" href="major-search/">Explore</a>
+          </div>
+        </article>
+        <article class="work">
+          <div class="cover c4">Chronic Absenteeism</div>
+          <div class="body">
+            <span class="kicker">Data · Search App</span>
+            <h3>Find your district's chronic absentee rate</h3>
+            <p>A lookup tool built on public school district data so readers can see how often students in their district are chronically absent.</p>
+            <a class="btn ghost" href="school-search/">Explore</a>
+          </div>
+        </article>
+        <article class="work">
+          <div class="cover">Groundhog Day</div>
+          <div class="body">
+            <span class="kicker">Data · Search App</span>
+            <h3>Groundhog Day predictors: search the track records</h3>
+            <p>A playful data project that lets readers search famous groundhog forecasters and see how often their predictions came true.</p>
+            <a class="btn ghost" href="groundhog-search/">Explore</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p>University of Nebraska–Lincoln · B.J. Journalism & Advertising and Public Relations · May 2027</p>
+      </div>
+      <div class="timeline">
+        <div class="job">
+          <div class="job-top"><h3>Student Reporter</h3><span class="when">Current</span></div>
+          <p class="org">University of Nebraska–Lincoln / Nebraska News Service</p>
+          <ul>
+            <li>Report on immigration courts and legal processes, observing hearings and court procedures</li>
+            <li>Conduct interviews with attorneys, advocates and legal professionals</li>
+            <li>Analyze public data to support reporting on legal access and case outcomes</li>
+            <li>Produce clear, accurate written work under deadlines using AP Style</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-top"><h3>Legal Marketing Intern</h3><span class="when">May – Aug 2025</span></div>
+          <p class="org">Berry Law · Omaha, NE</p>
+          <ul>
+            <li>Assisted with planning and carrying out marketing campaigns to promote the firm's services and community involvement</li>
+            <li>Helped coordinate firm events, including organizing materials, communicating with team members and managing logistics</li>
+            <li>Created and edited written content for digital platforms and promotional materials</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-top"><h3>Marketing Intern</h3><span class="when">2023 – 2025</span></div>
+          <p class="org">Fleet Feet · Omaha/Lincoln, NE</p>
+          <ul>
+            <li>Managed customer engagement tracking and supported data organization efforts</li>
+            <li>Assisted with written communications and social media content</li>
+            <li>Developed strong organizational and communication skills in a professional setting</li>
+          </ul>
+        </div>
+      </div>
+      <div class="resume-cta">
+        <a class="btn solid" href="about/Escobar_Resume.pdf" target="_blank" rel="noopener">Download full resume</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <div class="section-head"><h2>Skills & Involvement</h2></div>
+      <div class="skills">
+        <div class="skill"><h3>Writing & Communication</h3><p>AP Style, news writing, editing, interviewing, public relations and professional communication</p></div>
+        <div class="skill"><h3>Research & Analysis</h3><p>Public records research, fact-checking, data collection, data entry and information organization</p></div>
+        <div class="skill"><h3>Multimedia</h3><p>Photography, video production, audio recording and digital storytelling</p></div>
+        <div class="skill"><h3>Digital & Technical</h3><p>Microsoft Word, Excel, PowerPoint, Adobe Creative Cloud, Canva and social media platforms</p></div>
+        <div class="skill"><h3>Professional</h3><p>Organization, time management, attention to detail, teamwork, administrative support and confidentiality</p></div>
+        <div class="skill"><h3>Languages</h3><p>English and Spanish</p></div>
+      </div>
+      <div class="involve">
+        <div><strong>Nebraska News Service</strong><span>Student Reporter</span></div>
+        <div><strong>Sustain UNL</strong><span>Cabinet Member</span></div>
+        <div><strong>Alpha Chi Omega</strong><span>DEI Assistant</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="section-head"><h2>Let's Connect</h2></div>
+      <p>I'm always happy to talk about stories, internships and opportunities in journalism, public relations and law. Reach out anytime.</p>
+      <div class="links">
+        <a class="btn solid" href="mailto:izabelescobar8@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/izabell-escobar-71b35a1ba" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Izabell Escobar · Lincoln, Nebraska</div>
+</footer>
+
+</body>
+</html>
