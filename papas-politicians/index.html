@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papa's Politicians: Build-a-Politician</title>
+<meta name="description" content="A cartoon campaign-factory game. Take orders, pick real headlines, blend a platform, survive the press and serve your politician.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="title-screen" class="screen active">
+    <div class="bunting" aria-hidden="true"></div>
+    <div class="title-rays" aria-hidden="true"></div>
+    <div class="logo">
+      <span class="logo-papas">Papa's</span>
+      <span class="logo-main">Politicians</span>
+      <span class="logo-sub">★ Build-a-Politician ★</span>
+    </div>
+    <div class="title-crew" id="title-crew" aria-hidden="true"></div>
+    <button id="play-btn" class="btn btn-play">PLAY</button>
+    <div class="title-links">
+      <button class="btn btn-small" id="howto-btn">How to Play</button>
+      <button class="btn btn-small" id="sources-btn">Headline Sources</button>
+      <button class="btn btn-small btn-icon mute-btn" aria-label="Toggle sound">🔊</button>
+    </div>
+    <p class="title-best" id="title-best"></p>
+    <p class="disclaimer">Political satire. Every politician you build and every customer is fictional. The Headline Machine uses real news stories from Nov. 4–11, 2026, each dated and linked to its source. The "campaign consequences" are jokes.</p>
+  </section>
+
+  <!-- ============ PLAY SCREEN ============ -->
+  <section id="play-screen" class="screen">
+    <header id="hud">
+      <div class="hud-logo">Papa's<br>Politicians</div>
+      <div class="hud-chip">Day <b id="hud-day">1</b></div>
+      <div class="hud-chip">⏱ <b id="hud-clock">0:00</b></div>
+      <div class="meters">
+        <div class="meter" data-k="cred"><span>Credibility</span><div class="meter-track"><div class="meter-fill"></div></div><b>50</b></div>
+        <div class="meter" data-k="pop"><span>Popularity</span><div class="meter-track"><div class="meter-fill"></div></div><b>50</b></div>
+        <div class="meter" data-k="media"><span>Media Buzz</span><div class="meter-track"><div class="meter-fill"></div></div><b>50</b></div>
+      </div>
+      <button id="ticket-btn" class="btn btn-small">🎫 Order</button>
+      <button class="btn btn-small btn-icon mute-btn" aria-label="Toggle sound">🔊</button>
+    </header>
+    <div class="bunting" aria-hidden="true"></div>
+
+    <main id="stations">
+      <section class="station" id="st-order"></section>
+      <section class="station" id="st-build"></section>
+      <section class="station" id="st-headlines"></section>
+      <section class="station" id="st-blend"></section>
+      <section class="station" id="st-spin"></section>
+      <section class="station" id="st-serve"></section>
+    </main>
+
+    <nav id="station-bar" aria-label="Stations"></nav>
+  </section>
+
+  <aside id="ticket" class="ticket" aria-live="polite"></aside>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close btn btn-icon" aria-label="Close">✕</button>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+</div>
+
+<script src="headlines.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
