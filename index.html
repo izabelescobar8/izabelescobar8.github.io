@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Izabell Escobar | Journalist</title>
-  <meta name="description" content="Portfolio of Izabell Escobar, journalism and political science student at the University of Nebraska–Lincoln.">
+  <meta name="description" content="Portfolio of Izabell Escobar, journalism and political science student at the University of Nebraska–Lincoln and reporter for the Nebraska News Service.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -26,78 +26,87 @@
     body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.7; }
     a { color: inherit; }
     img { max-width: 100%; display: block; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-    header { position: sticky; top: 0; z-index: 10; background: rgba(244, 237, 226, 0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; max-width: 1040px; margin: 0 auto; }
-    .logo { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
-    .nav ul { list-style: none; display: flex; gap: 28px; }
-    .nav ul a { text-decoration: none; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+    /* Header */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(244, 237, 226, 0.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; max-width: 1080px; margin: 0 auto; }
+    .logo { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+    .nav ul { list-style: none; display: flex; gap: 24px; align-items: center; }
+    .nav ul a { white-space: nowrap; text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
     .nav ul a:hover { color: var(--accent-dark); }
+    .nav ul a.nav-li { color: var(--accent-dark); border: 1px solid var(--accent); padding: 6px 12px; }
+    .nav ul a.nav-li:hover { background: var(--accent-dark); color: var(--card); }
 
-    .hero { padding: 100px 0 70px; text-align: center; }
-    .eyebrow { font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 18px; }
-    .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(48px, 9vw, 96px); line-height: 1; letter-spacing: 0.02em; }
-    .hero .tag { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 3vw, 26px); color: var(--muted); margin-top: 18px; }
-    .rule { width: 70px; height: 1px; background: var(--accent); margin: 34px auto; }
-    .hero p.lede { max-width: 640px; margin: 0 auto; }
-    .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 38px; }
-    .btn { display: inline-block; padding: 13px 30px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--accent-dark); transition: background .2s, color .2s; }
+    /* Hero with headshot + bio */
+    .hero { padding: 72px 0 80px; }
+    .hero-grid { display: grid; grid-template-columns: 0.85fr 1.25fr; gap: 64px; align-items: center; }
+    .headshot { position: relative; margin: 0 18px 18px 0; }
+    .headshot::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--accent); }
+    .headshot img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; }
+    .eyebrow { font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 14px; }
+    .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(46px, 7vw, 84px); line-height: 1; letter-spacing: 0.01em; }
+    .hero .tag { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.6vw, 25px); color: var(--muted); margin-top: 12px; }
+    .rule { width: 70px; height: 1px; background: var(--accent); margin: 26px 0; }
+    .bio p + p { margin-top: 14px; }
+    .facts { display: grid; grid-template-columns: repeat(4, auto); gap: 18px 28px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .facts dt { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-dark); }
+    .facts dd { font-family: var(--serif); font-size: 19px; line-height: 1.3; margin-top: 2px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btns.center { justify-content: center; }
+    .btn { display: inline-block; padding: 12px 26px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--accent-dark); transition: background .2s, color .2s; }
     .btn.solid { background: var(--accent-dark); color: var(--card); }
     .btn.solid:hover { background: var(--ink); border-color: var(--ink); }
     .btn.ghost:hover { background: var(--accent-dark); color: var(--card); }
 
-    /* Quick tiles */
-    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 90px; }
-    .tile { text-decoration: none; background: var(--card); border: 1px solid var(--line); padding: 30px 20px; text-align: center; transition: transform .2s, border-color .2s; }
-    .tile:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .tile .num { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 22px; }
-    .tile strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 26px; margin-top: 4px; }
-    .tile span { color: var(--muted); font-size: 15px; }
-
+    /* Sections */
     section { padding: 90px 0; }
     section.alt { background: var(--bg-alt); }
-    .section-head { text-align: center; margin-bottom: 54px; }
+    .section-head { text-align: center; margin-bottom: 50px; }
     .section-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 5vw, 50px); line-height: 1.1; }
     .section-head p { color: var(--muted); margin-top: 10px; }
+    .kicker { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-dark); }
 
-    .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
-    .headshot { position: relative; margin: 0 18px 18px 0; }
-    .headshot::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--accent); }
-    .headshot img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; }
-    .about-text p + p { margin-top: 18px; }
-    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 26px; }
-    .facts dt { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-dark); }
-    .facts dd { font-family: var(--serif); font-size: 21px; line-height: 1.3; margin-top: 4px; }
-
-    /* Featured story */
+    /* Feature cards */
     .feature { background: var(--card); border: 1px solid var(--line); display: grid; grid-template-columns: 1.15fr 1fr; }
+    .feature + .feature { margin-top: 30px; }
     .feature .photo { position: relative; min-height: 380px; background: linear-gradient(135deg, #d8c4a5, #9c8063); }
     .feature .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .feature .body { padding: 44px 42px; display: flex; flex-direction: column; justify-content: center; }
-    .feature h3 { font-family: var(--serif); font-weight: 600; font-size: 36px; line-height: 1.1; margin: 10px 0 6px; }
-    .feature .dek { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--muted); line-height: 1.35; margin-bottom: 16px; }
+    .feature .body { padding: 42px 40px; display: flex; flex-direction: column; justify-content: center; }
+    .feature h3 { font-family: var(--serif); font-weight: 600; font-size: 34px; line-height: 1.1; margin: 10px 0 6px; }
+    .feature .dek { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--muted); line-height: 1.35; margin-bottom: 14px; }
+    .feature p + p { margin-top: 12px; }
     .feature .meta { font-size: 14px; color: var(--muted); margin-top: 14px; }
-    .feature .btn { align-self: flex-start; margin-top: 24px; }
-    .caption { font-size: 13px; color: var(--muted); margin-top: 10px; font-style: italic; }
+    .feature .btn { align-self: flex-start; margin-top: 22px; }
     .project-note { max-width: 760px; margin: 40px auto 0; text-align: center; }
     .project-note p + p { margin-top: 14px; }
 
-    .kicker { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-dark); }
+    /* Story grid */
+    .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; }
+    .story { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; text-decoration: none; transition: transform .2s, border-color .2s; }
+    .story:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .story .thumb { aspect-ratio: 3 / 2; background: linear-gradient(135deg, #d8c4a5, #9c8063); overflow: hidden; }
+    .story .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .story .body { padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+    .story h3 { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.15; margin: 8px 0 10px; }
+    .story p { font-size: 16px; }
+    .story .byline { font-size: 13px; color: var(--muted); margin-top: auto; padding-top: 14px; }
+    .story .more { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-dark); margin-top: 8px; }
 
     /* Project cards */
     .work-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
     .work { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
-    .work .cover { background: linear-gradient(135deg, #d8c4a5, #b9976f); display: grid; place-items: center; color: var(--card); font-family: var(--serif); font-size: 28px; font-style: italic; padding: 24px; text-align: center; min-height: 160px; }
+    .work .cover { background: linear-gradient(135deg, #d8c4a5, #b9976f); display: grid; place-items: center; color: var(--card); font-family: var(--serif); font-size: 28px; font-style: italic; padding: 24px; text-align: center; min-height: 150px; }
     .work .body { padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1; }
     .work h3 { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.15; margin: 8px 0 10px; }
-    .work .btn { align-self: flex-start; margin-top: auto; padding: 10px 22px; }
     .work p { margin-bottom: 22px; }
+    .work .btn { align-self: flex-start; margin-top: auto; padding: 10px 22px; }
     .cover.c2 { background: linear-gradient(135deg, #cdb99b, #9c8063); }
     .cover.c3 { background: linear-gradient(135deg, #e0cfb4, #c09d78); }
     .cover.c4 { background: linear-gradient(135deg, #c7b292, #8f7356); }
 
-    .timeline { max-width: 760px; margin: 0 auto; }
+    /* Experience */
+    .timeline { max-width: 780px; margin: 0 auto; }
     .job { padding: 30px 0; border-bottom: 1px solid var(--line); }
     .job:first-child { padding-top: 0; }
     .job-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
@@ -108,6 +117,7 @@
     .job li { margin-top: 4px; }
     .resume-cta { text-align: center; margin-top: 46px; }
 
+    /* Skills */
     .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
     .skill { background: var(--card); border: 1px solid var(--line); padding: 28px; }
     .skill h3 { font-family: var(--serif); font-weight: 600; font-size: 23px; margin-bottom: 8px; }
@@ -119,10 +129,23 @@
 
     .contact { text-align: center; }
     .contact p { max-width: 560px; margin: 0 auto; }
-    .contact .links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
     footer { border-top: 1px solid var(--line); padding: 30px 0; text-align: center; font-size: 13px; color: var(--muted); letter-spacing: 0.08em; }
+    footer a { color: var(--accent-dark); }
 
+    @media (max-width: 980px) {
+      .nav { flex-direction: column; gap: 10px; padding: 14px 16px; }
+      .nav ul { gap: 10px 18px; flex-wrap: wrap; justify-content: center; }
+      html { scroll-padding-top: 120px; }
+      .stories { grid-template-columns: repeat(2, 1fr); }
+      .facts { grid-template-columns: repeat(2, auto); }
+    }
     @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .headshot { max-width: 300px; width: calc(100% - 18px); margin: 0 auto 18px; }
+      .hero-text { text-align: center; }
+      .rule { margin: 24px auto; }
+      .btns { justify-content: center; }
+      .facts { text-align: left; }
       .feature { grid-template-columns: 1fr; }
       .feature .photo { min-height: 240px; }
       .feature .body { padding: 30px 24px; }
@@ -131,15 +154,13 @@
     }
     @media (max-width: 760px) {
       .nav { flex-direction: column; gap: 10px; padding: 14px 16px; }
-      .nav ul { gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .nav ul { gap: 10px 16px; flex-wrap: wrap; justify-content: center; }
       .nav ul a { font-size: 12px; }
-      html { scroll-padding-top: 110px; }
+      html { scroll-padding-top: 130px; }
       .wrap { padding: 0 16px; }
-      .hero { padding: 64px 0 50px; }
-      .tiles { grid-template-columns: 1fr; padding-bottom: 64px; }
+      .hero { padding: 44px 0 60px; }
       section { padding: 64px 0; }
-      .about-grid { grid-template-columns: 1fr; gap: 34px; }
-      .headshot { max-width: 280px; margin: 0 auto 18px; width: calc(100% - 18px); }
+      .stories { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -149,56 +170,133 @@
   <nav class="nav">
     <a class="logo" href="#top">Izabell Escobar</a>
     <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#reporting">Reporting</a></li>
+      <li><a href="#published">Published Work</a></li>
+      <li><a href="#reporting">Depth Reporting</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a class="nav-li" href="https://www.linkedin.com/in/izabell-escobar-71b35a1ba" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </nav>
 </header>
 
 <main id="top">
-  <div class="hero wrap">
-    <p class="eyebrow">Journalist · Storyteller · Pre-Law</p>
-    <h1>Izabell Escobar</h1>
-    <p class="tag">Journalism and Political Science Student, University of Nebraska–Lincoln</p>
-    <div class="rule"></div>
-    <p class="lede">I report on law, immigration and public policy, with a focus on the people whose lives are shaped by the legal system. Most recently, I spent a semester covering Nebraska's immigration courts.</p>
-    <div class="btns">
-      <a class="btn solid" href="#reporting">View my work</a>
-      <a class="btn ghost" href="about/Escobar_Resume.pdf" target="_blank" rel="noopener">View my resume</a>
-    </div>
-  </div>
-
-  <div class="wrap tiles">
-    <a class="tile" href="#reporting"><span class="num">i.</span><strong>Reporting</strong><span>Immigration courts in depth</span></a>
-    <a class="tile" href="#projects"><span class="num">ii.</span><strong>Projects</strong><span>Data tools & news games</span></a>
-    <a class="tile" href="#experience"><span class="num">iii.</span><strong>Resume</strong><span>Experience & skills</span></a>
-  </div>
-
-  <section id="about" class="alt">
-    <div class="wrap about-grid">
+  <!-- HERO: headshot + bio -->
+  <div class="hero" id="about">
+    <div class="wrap hero-grid">
       <figure class="headshot"><img src="images/headshot.jpg" alt="Portrait of Izabell Escobar"></figure>
-      <div class="about-text">
-        <div class="section-head" style="text-align:left; margin-bottom:24px;"><h2>Hello, I'm Izabell</h2></div>
-        <p>I'm a journalism and political science student at the University of Nebraska–Lincoln with a passion for storytelling, communication and connecting with people. I'm from Omaha, Nebraska.</p>
-        <p>Through my experience in journalism, marketing and public relations, I've developed strong skills in writing, research and working with diverse communities. I'm especially interested in law, human rights and public policy, and I hope to use my skills to share meaningful stories, bring attention to important issues and make a positive impact.</p>
+      <div class="hero-text">
+        <p class="eyebrow">Journalist · Storyteller · Pre-Law</p>
+        <h1>Izabell Escobar</h1>
+        <p class="tag">Reporter for the Nebraska News Service</p>
+        <div class="rule"></div>
+        <div class="bio">
+          <p>I'm a journalism and political science student at the University of Nebraska–Lincoln with a passion for storytelling, communication and connecting with people. Through my experience in journalism, marketing and public relations, I've developed strong skills in writing, research and working with diverse communities.</p>
+          <p>I'm especially interested in law, human rights and public policy. I hope to use my skills to share meaningful stories, bring attention to important issues and make a positive impact.</p>
+        </div>
         <dl class="facts">
-          <div><dt>Studying</dt><dd>Journalism & Advertising and PR</dd></div>
-          <div><dt>Minor</dt><dd>Political Science, Pre-Law</dd></div>
+          <div><dt>Studying</dt><dd>Journalism & Ad/PR</dd></div>
+          <div><dt>Minor</dt><dd>Political Science</dd></div>
           <div><dt>Graduating</dt><dd>May 2027</dd></div>
           <div><dt>Languages</dt><dd>English & Spanish</dd></div>
         </dl>
+        <div class="btns">
+          <a class="btn solid" href="#published">View my work</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/izabell-escobar-71b35a1ba" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="about/Escobar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUBLISHED WORK -->
+  <section id="published" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Published Work</h2>
+        <p>Reporting for the Nebraska News Service on politics, immigration and community life.</p>
+      </div>
+
+      <article class="feature">
+        <div class="photo">
+          <img src="https://bloximages.chicago2.vip.townnews.com/nebraskanewsservice.net/content/tncms/assets/v3/editorial/d/b2/db2adb56-fcf9-48c2-8dec-5fc22b2a3fc1/6aeac53ca6353.image.jpg" alt="Election night coverage from the Nebraska News Service" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="body">
+          <span class="kicker">Nebraska News Service · Live Coverage</span>
+          <h3>Election night 2026 live blog</h3>
+          <p class="dek">Reporting from Dan Osborn's watch party</p>
+          <p>On election night, Nov. 3, 2026, I reported from Dan Osborn's U.S. Senate watch party at the Scott Conference Center in Omaha and sent live updates to the NNS live blog team as results came in.</p>
+          <p>My updates captured the scene as supporters arrived and the mood in the room as the night went on, including an interview with Osborn's nephew, who traveled from Minnesota to be there.</p>
+          <p class="meta">Nov. 3–4, 2026 · Nebraska News Service staff</p>
+          <a class="btn solid" href="https://www.nebraskanewsservice.net/midterm-elections-live-updates/article_8faac212-7918-43a4-bfa0-766c3950f873.html" target="_blank" rel="noopener">Read the live blog</a>
+        </div>
+      </article>
+
+      <div class="stories">
+        <a class="story" href="https://www.nebraskanewsservice.net/news/beyond-home-and-work-how-lincoln-s-third-places-are-changing/article_8f452df3-4bee-4b99-87fb-ca72545569fa.html" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://bloximages.chicago2.vip.townnews.com/nebraskanewsservice.net/content/tncms/assets/v3/editorial/d/10/d10ab86b-de22-4db5-8759-da30779f30a0/6ae0c64c72b50.image.jpg" alt="New lighting and landscaping along a downtown Lincoln pedestrian area" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="kicker">Community · Oct. 21, 2026</span>
+            <h3>Beyond home and work: How Lincoln's third places are changing</h3>
+            <p>Why informal gathering spaces matter, and how Lincoln is adding them downtown through Project O Street, the 14th Street Music District and a new central library.</p>
+            <span class="byline">By Izabell Escobar · Photos by Izabell Escobar</span>
+            <span class="more">Read story →</span>
+          </div>
+        </a>
+
+        <a class="story" href="https://www.nebraskanewsservice.net/news/from-the-amazon-to-nebraska-sandro-lopes-is-building-more-than-a-farm/article_cd3b4059-4442-4ff1-bccf-8bafcb266daf.html" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://bloximages.chicago2.vip.townnews.com/nebraskanewsservice.net/content/tncms/assets/v3/editorial/d/ec/decbeacc-b16f-4179-8287-6362fb9f54b1/6ac6b03693aab.image.jpg" alt="Sandro Lopes talks with visitors at a field day at NaTerra Farms" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="kicker">Profile · Oct. 7, 2026</span>
+            <h3>From the Amazon to Nebraska, Sandro Lopes is building more than a farm</h3>
+            <p>A profile of the Brazilian-born founder of NaTerra Farms, a regenerative agriculture education and community farm outside David City that began as a backyard garden.</p>
+            <span class="byline">By Izabell Escobar · Photos by Izabell Escobar</span>
+            <span class="more">Read story →</span>
+          </div>
+        </a>
+
+        <a class="story" href="https://www.nebraskanewsservice.net/news/political-experts-discuss-campaigns-media-voters-ahead-of-the-2026-midterms/article_891297e4-e298-4254-98bd-ca5f34d170f6.html" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://bloximages.chicago2.vip.townnews.com/nebraskanewsservice.net/content/tncms/assets/v3/editorial/7/4f/74f7ef30-1531-48f9-850e-772307e1ddcd/6ab2f24b4d88c.image.jpg" alt="Panelists on stage at the Sheldon Museum of Art" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="kicker">Politics · Sept. 22, 2026</span>
+            <h3>Political experts discuss campaigns, media, voters ahead of the 2026 midterms</h3>
+            <p>At UNL's Hoagland lecture, four panelists weighed in on campaign ads, the economy, polarization, forecasting and how voters decide what to trust.</p>
+            <span class="byline">By Izabell Escobar · Photos by Izabell Escobar</span>
+            <span class="more">Read story →</span>
+          </div>
+        </a>
+
+        <a class="story" href="https://www.nebraskanewsservice.net/protesters-oppose-mccook-detention-center-cornhusker-clink-at-nebraska-state-capitol/article_2bcaa5c1-9710-421b-ac24-ac5be16fa4ac.html" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://bloximages.chicago2.vip.townnews.com/nebraskanewsservice.net/content/tncms/assets/v3/editorial/9/57/95741bfa-bcd9-4499-88c2-bb2f1b44ea68/68d41b762833a.image.jpg" alt="A protester makes a sign at the Nebraska State Capitol" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="kicker">Immigration · Sept. 24, 2025</span>
+            <h3>Protesters oppose McCook detention center 'Cornhusker Clink' at Nebraska State Capitol</h3>
+            <p>Lincoln protesters rallied at the Capitol against plans to turn the McCook Work Ethic Camp into an ICE detention site.</p>
+            <span class="byline">By Katelyn Kovach and Izabell Escobar</span>
+            <span class="more">Read story →</span>
+          </div>
+        </a>
+
+        <a class="story" href="https://www.nebraskanewsservice.net/news/democracy/gov-tim-walz-rallies-nebraska-democrats-at-town-hall/article_de3fef85-ce3b-48e7-b966-fcf605ab0fe6.html" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://bloximages.chicago2.vip.townnews.com/nebraskanewsservice.net/content/tncms/assets/v3/editorial/6/fc/6fcd3b59-7018-4471-ae4b-82ec8d2153e7/68029e3bc47c6.image.jpg" alt="A volunteer collects constituent letters at the Omaha town hall" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="kicker">Politics · April 4, 2025</span>
+            <h3>Gov. Tim Walz rallies Nebraska Democrats at town hall</h3>
+            <p>Minnesota Gov. Tim Walz spoke to more than 400 people at an Omaha town hall on college costs, immigration, health care and more.</p>
+            <span class="byline">By Bobby Coleman and Izabell Escobar</span>
+            <span class="more">Read story →</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
+  <!-- DEPTH REPORTING -->
   <section id="reporting">
     <div class="wrap">
       <div class="section-head">
-        <h2>Check Out My Work</h2>
-        <p>In-depth reporting on immigration law in Nebraska.</p>
+        <h2>Depth Reporting</h2>
+        <p>A semester covering immigration courts in Omaha.</p>
       </div>
 
       <article class="feature">
@@ -218,13 +316,14 @@
       <div class="project-note">
         <p>For my depth reporting class, I spent a semester reporting on immigration courts in Omaha: observing hearings, interviewing attorneys, advocates and legal professionals, and analyzing public data on legal access and case outcomes.</p>
         <p>The story was published by <em>Lives in the Balance</em>, a multi-state immigration coverage project from Focal Point and the Carnegie-Knight Journalism Collaboration, with reporting from students in Arizona, California, Florida, Illinois, Nebraska and New York.</p>
-        <div class="btns">
+        <div class="btns center">
           <a class="btn ghost" href="https://livesinthebalance.news/author/izabell-escobar/" target="_blank" rel="noopener">See my author page</a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- PROJECTS -->
   <section id="projects" class="alt">
     <div class="wrap">
       <div class="section-head">
@@ -272,6 +371,7 @@
     </div>
   </section>
 
+  <!-- EXPERIENCE -->
   <section id="experience">
     <div class="wrap">
       <div class="section-head">
@@ -286,6 +386,7 @@
             <li>Report on immigration courts and legal processes, observing hearings and court procedures</li>
             <li>Conduct interviews with attorneys, advocates and legal professionals</li>
             <li>Analyze public data to support reporting on legal access and case outcomes</li>
+            <li>Covered election night 2026 from Dan Osborn's watch party, filing live updates to the NNS live blog</li>
             <li>Produce clear, accurate written work under deadlines using AP Style</li>
           </ul>
         </div>
@@ -314,6 +415,7 @@
     </div>
   </section>
 
+  <!-- SKILLS -->
   <section id="skills" class="alt">
     <div class="wrap">
       <div class="section-head"><h2>Skills & Involvement</h2></div>
@@ -333,20 +435,21 @@
     </div>
   </section>
 
+  <!-- CONTACT -->
   <section id="contact" class="contact">
     <div class="wrap">
       <div class="section-head"><h2>Let's Connect</h2></div>
       <p>I'm always happy to talk about stories, internships and opportunities in journalism, public relations and law. Reach out anytime.</p>
-      <div class="links">
+      <div class="btns center">
         <a class="btn solid" href="mailto:izabelescobar8@gmail.com">Email me</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/izabell-escobar-71b35a1ba" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/izabell-escobar-71b35a1ba" target="_blank" rel="noopener">Connect on LinkedIn</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Izabell Escobar · Lincoln, Nebraska</div>
+  <div class="wrap">© 2026 Izabell Escobar · Lincoln, Nebraska · <a href="https://www.linkedin.com/in/izabell-escobar-71b35a1ba" target="_blank" rel="noopener">LinkedIn</a></div>
 </footer>
 
 </body>
